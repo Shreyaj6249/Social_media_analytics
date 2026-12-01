@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connect Data - SocialPulse</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ========== TOP BAR (same on every page after login) ========== -->
+    <header class="app-header">
+        <div class="logo">SocialPulse</div>
+
+        <nav class="app-links">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="connect.html" class="active">Connect Data</a>
+            <a href="analytics.html">Analytics</a>
+            <a href="recommendations.html">Recommendations</a>
+            <a href="reports.html">Reports</a>
+            <a href="admin.html">Admin</a>
+        </nav>
+
+        <div class="app-user">
+            <span id="userName"></span>
+            <button type="button" id="logoutBtn" class="btn btn-outline small-btn">Logout</button>
+        </div>
+    </header>
+
+    <main class="page">
+        <h1 class="page-title">Connect Data</h1>
+        <p class="page-sub">Connect an account (simulation) or upload a CSV file of your posts.</p>
+
+        <div class="card">
+            <h3>Connect a social media account</h3>
+            <p class="small-note">This is only a simulation. No real login happens.</p>
+            <div class="platform-grid" id="platformGrid"></div>
+        </div>
+
+        <div class="card">
+            <h3>Upload a dataset (CSV or Excel)</h3>
+            <p class="small-note">
+                Your CSV needs these columns in the first row:
+                <b>post_id, date, likes, comments, shares, reach</b>
+            </p>
+
+            <div class="upload-box">
+                <input type="file" id="fileInput" accept=".csv,.xlsx,.xls">
+            </div>
+
+            <div class="button-row">
+                <button type="button" id="uploadBtn" class="btn btn-primary">Upload &amp; Validate</button>
+                <button type="button" id="sampleBtn" class="btn btn-outline">Download sample CSV</button>
+            </div>
+
+            <p id="uploadMessage" class="message-box"></p>
+        </div>
+    </main>
+
+    <!-- common.js = login check + logout button (runs on every page) -->
+    <script src="js/common.js"></script>
+    <script src="js/connect.js"></script>
+</body>
+</html>

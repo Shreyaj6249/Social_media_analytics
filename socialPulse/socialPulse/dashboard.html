@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - SocialPulse</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ========== TOP BAR (same on every page after login) ========== -->
+    <header class="app-header">
+        <div class="logo">SocialPulse</div>
+
+        <nav class="app-links">
+            <a href="dashboard.html" class="active">Dashboard</a>
+            <a href="connect.html">Connect Data</a>
+            <a href="analytics.html">Analytics</a>
+            <a href="recommendations.html">Recommendations</a>
+            <a href="reports.html">Reports</a>
+            <a href="admin.html">Admin</a>
+        </nav>
+
+        <div class="app-user">
+            <span id="userName"></span>
+            <button type="button" id="logoutBtn" class="btn btn-outline small-btn">Logout</button>
+        </div>
+    </header>
+
+    <main class="page">
+        <h1 class="page-title">Dashboard</h1>
+        <p class="page-sub">Sample data only. Choose a platform or content type to filter.</p>
+
+        <!-- Filters -->
+        <div class="toolbar">
+            <label for="platformFilter">Platform:</label>
+            <select id="platformFilter">
+                <option value="all">All platforms</option>
+                <option value="instagram">Instagram</option>
+                <option value="facebook">Facebook</option>
+                <option value="x">X (Twitter)</option>
+                <option value="youtube">YouTube</option>
+            </select>
+
+            <label for="typeFilter">Content type:</label>
+            <select id="typeFilter">
+                <option value="all">All types</option>
+                <option value="image">Image</option>
+                <option value="video">Video</option>
+                <option value="carousel">Carousel</option>
+                <option value="text">Text</option>
+            </select>
+        </div>
+
+        <!-- KPI cards are created by dashboard.js -->
+        <div class="kpi-grid" id="kpiGrid"></div>
+
+        <div class="card">
+            <h3>New followers this week</h3>
+            <div class="column-chart" id="weeklyChart"></div>
+        </div>
+
+        <div class="card">
+            <h3>Top posts</h3>
+            <div class="table-wrap">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Post</th>
+                            <th>Platform</th>
+                            <th>Type</th>
+                            <th>Likes</th>
+                            <th>Comments</th>
+                            <th>Shares</th>
+                            <th>Engagement</th>
+                        </tr>
+                    </thead>
+                    <tbody id="postsBody"></tbody>
+                </table>
+            </div>
+            <p id="emptyState" class="empty-state"></p>
+        </div>
+    </main>
+
+    <!-- common.js = login check + logout button (runs on every page) -->
+    <script src="js/common.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>

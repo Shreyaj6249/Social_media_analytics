@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recommendations - SocialPulse</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ========== TOP BAR (same on every page after login) ========== -->
+    <header class="app-header">
+        <div class="logo">SocialPulse</div>
+
+        <nav class="app-links">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="connect.html">Connect Data</a>
+            <a href="analytics.html">Analytics</a>
+            <a href="recommendations.html" class="active">Recommendations</a>
+            <a href="reports.html">Reports</a>
+            <a href="admin.html">Admin</a>
+        </nav>
+
+        <div class="app-user">
+            <span id="userName"></span>
+            <button type="button" id="logoutBtn" class="btn btn-outline small-btn">Logout</button>
+        </div>
+    </header>
+
+    <main class="page">
+        <h1 class="page-title">AI Recommendations</h1>
+        <p class="page-sub">
+            <span class="badge badge-purple">AI-generated</span>
+            These are suggestions, not facts. They are based on the sample analytics.
+        </p>
+
+        <div class="toolbar" id="filterButtons">
+            <button type="button" class="btn btn-primary small-btn" data-filter="all">All</button>
+            <button type="button" class="btn btn-outline small-btn" data-filter="content">Content</button>
+            <button type="button" class="btn btn-outline small-btn" data-filter="hashtag">Hashtags</button>
+            <button type="button" class="btn btn-outline small-btn" data-filter="time">Posting time</button>
+        </div>
+
+        <div class="card prediction">
+            <h3>Predicted engagement next week</h3>
+            <p class="prediction-value">6.3%</p>
+            <p class="small-note">
+                <span class="badge badge-purple">Prediction</span>
+                An estimate, not a guarantee. Current engagement is 5.8%.
+            </p>
+        </div>
+
+        <div id="recList"></div>
+        <p id="recEmpty" class="empty-state"></p>
+    </main>
+
+    <!-- common.js = login check + logout button (runs on every page) -->
+    <script src="js/common.js"></script>
+    <script src="js/recommendations.js"></script>
+</body>
+</html>

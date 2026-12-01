@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analytics - SocialPulse</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ========== TOP BAR (same on every page after login) ========== -->
+    <header class="app-header">
+        <div class="logo">SocialPulse</div>
+
+        <nav class="app-links">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="connect.html">Connect Data</a>
+            <a href="analytics.html" class="active">Analytics</a>
+            <a href="recommendations.html">Recommendations</a>
+            <a href="reports.html">Reports</a>
+            <a href="admin.html">Admin</a>
+        </nav>
+
+        <div class="app-user">
+            <span id="userName"></span>
+            <button type="button" id="logoutBtn" class="btn btn-outline small-btn">Logout</button>
+        </div>
+    </header>
+
+    <main class="page">
+        <h1 class="page-title">Analytics</h1>
+        <p class="page-sub">Sample numbers that show how each analysis will look.</p>
+
+        <div class="two-col">
+            <div class="card">
+                <h3>Engagement by content type</h3>
+                <div id="contentTypeBars"></div>
+            </div>
+
+            <div class="card">
+                <h3>Sentiment of comments</h3>
+                <div id="sentimentBars"></div>
+                <p class="small-note" id="sentimentNote"></p>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>Best time to post</h3>
+            <p class="best-time" id="bestTimeText"></p>
+            <div class="heatmap" id="heatmap"></div>
+            <p class="small-note">Darker colour = more audience activity.</p>
+        </div>
+
+        <div class="two-col">
+            <div class="card">
+                <h3>Hashtag performance</h3>
+                <div class="table-wrap">
+                    <table class="data-table">
+                        <thead>
+                            <tr><th>Hashtag</th><th>Used</th><th>Avg engagement</th><th></th></tr>
+                        </thead>
+                        <tbody id="hashtagBody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>Trend detection (this month vs last month)</h3>
+                <div class="table-wrap">
+                    <table class="data-table">
+                        <thead>
+                            <tr><th>Metric</th><th>Last month</th><th>This month</th><th>Trend</th></tr>
+                        </thead>
+                        <tbody id="trendBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- common.js = login check + logout button (runs on every page) -->
+    <script src="js/common.js"></script>
+    <script src="js/analytics.js"></script>
+</body>
+</html>

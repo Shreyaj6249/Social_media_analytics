@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - SocialPulse</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ========== TOP BAR (same on every page after login) ========== -->
+    <header class="app-header">
+        <div class="logo">SocialPulse</div>
+
+        <nav class="app-links">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="connect.html">Connect Data</a>
+            <a href="analytics.html">Analytics</a>
+            <a href="recommendations.html">Recommendations</a>
+            <a href="reports.html">Reports</a>
+            <a href="admin.html" class="active">Admin</a>
+        </nav>
+
+        <div class="app-user">
+            <span id="userName"></span>
+            <button type="button" id="logoutBtn" class="btn btn-outline small-btn">Logout</button>
+        </div>
+    </header>
+
+    <main class="page">
+        <h1 class="page-title">Admin Panel</h1>
+        <p class="page-sub">Manage users and datasets. All data here is sample data.</p>
+
+        <div class="kpi-grid" id="adminStats"></div>
+
+        <div class="card">
+            <h3>Users</h3>
+            <div class="toolbar">
+                <label for="userSearch">Search:</label>
+                <input type="text" id="userSearch" class="search-input" placeholder="Type a name or email">
+            </div>
+            <div class="table-wrap">
+                <table class="data-table">
+                    <thead>
+                        <tr><th>Name</th><th>Email</th><th>Joined</th><th>Status</th><th>Actions</th></tr>
+                    </thead>
+                    <tbody id="userBody"></tbody>
+                </table>
+            </div>
+            <p id="userEmpty" class="empty-state"></p>
+        </div>
+
+        <div class="card">
+            <h3>Uploaded datasets</h3>
+            <div class="table-wrap">
+                <table class="data-table">
+                    <thead>
+                        <tr><th>File</th><th>Uploaded by</th><th>Rows</th><th>Status</th></tr>
+                    </thead>
+                    <tbody id="datasetBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <!-- common.js = login check + logout button (runs on every page) -->
+    <script src="js/common.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>
